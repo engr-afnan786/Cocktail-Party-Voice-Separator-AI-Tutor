@@ -1,0 +1,4 @@
+flask
+pixel_ring
+gpiozero
+spidev
