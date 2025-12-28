@@ -43,4 +43,5 @@ Enter Pi IP, click "Record & Separate", then "Generate AI Responses".
 
 📜 License
 
-This project is for educational purposes at NUST SEECS.
+
+This project is for educational purposes at NUST.
