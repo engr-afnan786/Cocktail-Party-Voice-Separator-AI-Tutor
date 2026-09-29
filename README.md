@@ -1,131 +1,47 @@
-<div align="center">
+# Cocktail Party Voice Separator & AI Tutor-Smart Voice Separator & AI Tutor Pipeline 🎧🤖
 
-# 🎧 Cocktail Party Voice Separator & AI Tutor
+MS Machine Learning Semester Project | NUST
 
-**Multi-microphone blind source separation with an AI tutoring pipeline**
+📌 Project Overview
 
-MS Machine Learning Semester Project · NUST
+This project solves the "Cocktail Party Problem"—the challenge of isolating a specific speaker's voice from a noisy environment with multiple simultaneous speakers.
 
-</div>
+We utilize a ReSpeaker 4-Mic Array for spatial audio acquisition, Auxiliary Independent Vector Analysis (AuxIVA) for blind source separation, and an OpenAI-based pipeline (Whisper + GPT-4o) to provide individual AI tutoring to separated speakers simultaneously.
 
----
+Key Features
 
-## Overview
+Hardware: Raspberry Pi 4 + ReSpeaker 4-Mic Array HAT.
 
-This project addresses the **cocktail party problem**: separating multiple simultaneously speaking voices captured in the same acoustic environment.
+Low-Latency Server: Custom Flask server using native ALSA recording (arecord) to prevent voltage brownouts.
 
-The system combines a **ReSpeaker 4-Mic Array** and **Raspberry Pi 4** for audio capture with **Auxiliary Independent Vector Analysis (AuxIVA)** for blind source separation. Separated speech streams are then passed into an AI tutoring pipeline using speech recognition, an LLM, and text-to-speech.
+DSP Engine: Blind Source Separation using AuxIVA with energy-based source selection.
 
----
+AI Tutor: Parallel processing of separated tracks using STT (Whisper), LLM (GPT-4o), and TTS.
 
-## System Pipeline
 
-```
-ReSpeaker 4-Mic Array
-        │
-        ▼
-Raspberry Pi 4
-4-channel ALSA capture
-        │
-        ▼
-Flask audio server
-        │
-        ▼
-PC processing
-AuxIVA blind source separation
-        │
-        ▼
-Separated speaker tracks
-        │
-        ├──► Whisper speech-to-text
-        ├──► GPT-4o tutoring response
-        └──► Text-to-speech output
-```
+🛠️ System Architecture
 
----
+Acquisition (Pi): Captures 4-channel raw audio using arecord (low-CPU mode) to ensure hardware stability.
 
-## Key Features
+Transmission: Sends WAV data to the PC via a lightweight Flask API.
 
-- **4-channel spatial audio acquisition** using ReSpeaker hardware
-- **Low-overhead ALSA capture** with `arecord`
-- **Blind source separation** using AuxIVA
-- **Energy-based source selection**
-- **Flask-based audio transport** between Raspberry Pi and PC
-- **Streamlit dashboard** for interaction and visualization
-- **Parallel AI response generation** for separated speakers
-- Integration with **Whisper**, **GPT-4o**, and TTS
+Separation (PC): engine.py applies the AuxIVA algorithm to unmix the audio into distinct voice tracks.
 
----
+Intelligence (PC): ai_brain.py transcribes, reasons, and generates audio responses for all speakers in parallel using the OpenAI API.
 
-## Hardware
+🚀 Quick Start
 
-| Component | Role |
-|---|---|
-| Raspberry Pi 4 | Audio capture and edge server |
-| ReSpeaker 4-Mic Array HAT | Multi-channel microphone acquisition |
-| PC / workstation | Source separation and AI processing |
+For detailed installation instructions, please refer to the SETUP_GUIDE.md included in this repository.
 
----
+Brief Usage:
 
-## Software Stack
+Start the Pi Server: python3 ai_server.py
 
-- Python
-- AuxIVA / blind source separation
-- Flask
-- Streamlit
-- ALSA
-- Whisper
-- OpenAI API
-- NumPy / audio-processing utilities
+Start the PC ai_dashboard: streamlit run dashboard.py
 
----
+Enter Pi IP, click "Record & Separate", then "Generate AI Responses".
 
-## Architecture
+📜 License
 
-### Raspberry Pi
-The Pi records four audio channels through ALSA and exposes captured WAV data through a lightweight Flask server.
 
-### Processing PC
-The PC receives the audio and runs the separation engine to estimate individual speaker streams.
-
-### AI Tutor
-Each separated stream can be transcribed, processed by the language model, and converted back to speech independently.
-
----
-
-## Quick Start
-
-Detailed environment and hardware instructions are available in `SETUP_GUIDE.md`.
-
-### Start the Raspberry Pi server
-
-```bash
-python3 ai_server.py
-```
-
-### Start the PC dashboard
-
-```bash
-streamlit run dashboard.py
-```
-
-Then:
-
-1. Enter the Raspberry Pi IP address.
-2. Select **Record & Separate**.
-3. Review the separated speaker tracks.
-4. Select **Generate AI Responses** to run the tutoring pipeline.
-
----
-
-## Project Goal
-
-The project explores how **array signal processing**, **blind source separation**, and **generative AI** can be combined into a single multi-speaker interactive system.
-
-It is intended as an academic engineering prototype rather than a production speech-separation service.
-
----
-
-## License / Use
-
-Developed as an educational project at NUST.
+This project is for educational purposes at NUST.
